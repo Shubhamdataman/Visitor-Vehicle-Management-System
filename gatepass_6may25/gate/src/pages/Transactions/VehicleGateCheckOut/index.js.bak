@@ -1,0 +1,138 @@
+import React, { useState } from 'react';
+import {
+  Container,
+  Card,
+  CardContent,
+  CardHeader,
+  Typography,
+  Box,
+  IconButton,
+  Divider,
+  Paper,
+  useMediaQuery,
+} from '@mui/material';
+import { DmCard } from '@gate/shared';
+
+import QrCodeScannerIcon from '@mui/icons-material/QrCodeScanner';
+import ListAltIcon from '@mui/icons-material/ListAlt';
+import VehQrScanner from './VehQrScanner';
+import VehDataGrid from './VehDataGrid';
+
+const VisitorGateCheckOut = () => {
+  const [scanType, setScanType] = useState('qr');
+ 
+  const isMobile = useMediaQuery('(max-width:600px)');
+
+  return (
+    <DmCard
+      sx={{
+        height: '100vh',
+        position: 'relative',
+        bgcolor: '#fff',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 0,
+      }}
+    >
+      <CardHeader
+        sx={{
+          bgcolor: '#5866B0',
+          position: 'absolute',
+          top: 0,
+          width: '100%',
+          zIndex: 1,
+          py: 10,
+        }}
+      />
+      <DmCard
+        elevation={6}
+        sx={{
+          mx: 'auto',
+          borderRadius: '16px',
+          width: { xs: '95%', sm: '90%', md: '90%' },
+          height: '90%',
+          zIndex: 5,
+          boxShadow: 2,
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'auto',
+        }}
+      >
+        {/* <CardHeader
+          title="Vehicle Check-Out"
+          titleTypographyProps={{
+            variant: 'h5',
+            align: 'center',
+            fontWeight: 'bold',
+            color: '#1976d2',
+          }}
+          sx={{ bgcolor: '#f5f5f5', py: 2 }}
+        /> */}
+
+        <CardContent>
+          <Typography align="center" color="textSecondary">
+            Select a method to check out the vehicle
+          </Typography>
+
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 4,
+              p: 2,
+              borderRadius: '16px',
+              my: 2,
+              background: '#f9f9f9',
+            }}
+          >
+            <IconButton
+              onClick={() => setScanType('qr')}
+              sx={{
+                transition: 'all 0.3s',
+                color: scanType === 'qr' ? '#5866B0' : '#000',
+                '&:hover': {
+                  color: '#5866B0',
+                  transform: 'scale(1.1)',
+                  borderRadius: 0,
+                  bgcolor: 'transparent',
+                },
+              }}
+            >
+              <QrCodeScannerIcon sx={{ fontSize: isMobile ? 30 : 50 }} />
+              <Typography sx={{ fontSize: isMobile ? 14 : 18 }}>
+                QR Code
+              </Typography>
+            </IconButton>
+
+            <Divider orientation="vertical" flexItem />
+
+            <IconButton
+              onClick={() => setScanType('datagrid')}
+              sx={{
+                transition: 'all 0.3s',
+                color: scanType === 'datagrid' ? '#5866B0' : '#000',
+                '&:hover': {
+                  color: '#5866B0',
+                  transform: 'scale(1.1)',
+                  borderRadius: 0,
+                  bgcolor: 'transparent',
+                },
+              }}
+            >
+              <ListAltIcon sx={{ fontSize: isMobile ? 30 : 50 }} />
+              <Typography sx={{ fontSize: isMobile ? 14 : 18 }}>
+                Slip Number
+              </Typography>
+            </IconButton>
+          </Box>
+
+          {scanType === 'qr' ? <VehQrScanner /> : <VehDataGrid />}
+        </CardContent>
+      </DmCard>
+    </DmCard>
+  );
+};
+
+export default VisitorGateCheckOut;

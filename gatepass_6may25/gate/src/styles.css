@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Rubik', sans-serif;
+}
+
+#qr-reader img[alt='Camera based scan'] {
+  width: 48px !important;
+  padding: 20px;
+  background-color: #eee;
+  border-radius: 50%;
+  box-shadow: inset 0px 0px 8px #aaa;
+}
+
+#qr-reader button#html5-qrcode-button-camera-permission {
+  padding: 8px 4px;
+  margin-bottom: 16px;
+  width: calc(100% - 50px);
+  max-width: 216px;
+  background-color: #5866b0;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 2px #333;
+  cursor: pointer;
+}
+
+#qr-reader button#html5-qrcode-button-file-selection {
+  padding: 12px 4px;
+  margin-bottom: 16px;
+  width: calc(100% - 50px);
+  max-width: 216px;
+  background-color: #5866b0;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 2px #333;
+  cursor: pointer;
+}
+
+#qr-reader button#html5-qrcode-anchor-scan-type-change {
+  font-size: 14px !important;
+}
+.MuiDataGrid-selectedRowCount {
+  visibility: hidden !important;
+}

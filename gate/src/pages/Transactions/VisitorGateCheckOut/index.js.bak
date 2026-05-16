@@ -1,0 +1,127 @@
+import React, { useState } from 'react';
+import {
+  Container,
+  Card,
+  CardContent,
+  CardHeader,
+  Typography,
+  Box,
+  IconButton,
+  Divider,
+  Paper,
+  useMediaQuery,
+} from '@mui/material';
+import QrCodeScannerIcon from '@mui/icons-material/QrCodeScanner';
+import ListAltIcon from '@mui/icons-material/ListAlt';
+import QrScanner from './QrScanner'; // QR Scanner Component
+
+import SlipData from './SlipData';
+
+const CheckOut = () => {
+  const [scanType, setScanType] = useState('qr');
+  const isMobile = useMediaQuery('(max-width:900px)');
+
+  return (
+    <Container maxWidth="lg" sx={{ mt: 6 }}>
+      <Card
+        elevation={6}
+        sx={{
+          borderRadius: 4,
+          overflow: 'hidden',
+          boxShadow: '0 6px 20px rgba(0,0,0,0.1)',
+          transition: 'all 0.3s',
+          '&:hover': { boxShadow: '0 12px 40px rgba(0,0,0,0.2)' },
+        }}
+      >
+        <CardHeader
+          title="Visitor Check-Out"
+          titleTypographyProps={{
+            variant: 'h5',
+            align: 'center',
+            fontWeight: 'bold',
+            color: '#1976d2',
+          }}
+          sx={{ bgcolor: '#f5f5f5', py: 2 }}
+        />
+
+        <CardContent>
+          <Typography
+            variant="body1"
+            align="center"
+            color="textSecondary"
+            sx={{ mb: 2 }}
+          >
+            Select a method to check out the visitor
+          </Typography>
+
+          <Paper
+            elevation={2}
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 4,
+              p: 2,
+              borderRadius: 2,
+              mb: 4,
+              background: '#f0f0f0',
+            }}
+          >
+            <IconButton
+              onClick={() => setScanType('qr')}
+              sx={{
+                transition: 'all 0.3s',
+                color: scanType === 'qr' ? '#1976d2' : '#555',
+                '&:hover': {
+                  color: '#1976d2',
+                  transform: 'scale(1.1)',
+                  borderRadius: 0,
+                },
+              }}
+            >
+              {!isMobile && <QrCodeScannerIcon sx={{ fontSize: 50 }} />}
+              <Typography variant="body2" align="center">
+                QR Code
+              </Typography>
+            </IconButton>
+
+            <Divider orientation="vertical" flexItem />
+
+            <IconButton
+              onClick={() => setScanType('datagrid')}
+              sx={{
+                transition: 'all 0.3s',
+                color: scanType === 'datagrid' ? '#1976d2' : '#555',
+                '&:hover': {
+                  color: '#1976d2',
+                  transform: 'scale(1.1)',
+                  borderRadius: 0,
+                },
+              }}
+            >
+              {!isMobile && <ListAltIcon sx={{ fontSize: 50 }} />}
+              <Typography variant="body2" align="center">
+                Slip Number
+              </Typography>
+            </IconButton>
+          </Paper>
+
+          <Box
+            sx={{
+              p: scanType === 'qr' ? 3 : isMobile ? 2 : 10,
+              borderRadius: 2,
+              bgcolor: '#f9f9f9',
+              boxShadow: 2,
+              transition: 'all 0.3s',
+              '&:hover': { boxShadow: 4 },
+            }}
+          >
+            {scanType === 'qr' ? <QrScanner /> : <SlipData />}
+          </Box>
+        </CardContent>
+      </Card>
+    </Container>
+  );
+};
+
+export default CheckOut;

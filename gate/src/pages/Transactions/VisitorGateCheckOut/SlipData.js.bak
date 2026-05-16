@@ -1,0 +1,77 @@
+import React, { useState } from 'react';
+import { Box, Button, Grid, useMediaQuery } from '@mui/material';
+import { DmTextfield, showToast } from '../../../../../shared/src';
+import { useNavigate } from 'react-router-dom';
+
+const SlipData = () => {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    slipNo: '',
+  });
+  const isMobile = useMediaQuery('(max-width:900px)');
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+  const isFormValid = () => {
+    return formData.slipNo;
+  };
+  const handleSubmit = () => {
+    if (!isFormValid()) {
+      showToast('error', 'Please fill Slip Number.');
+      return;
+    }
+
+    navigate(`/gate/checkoutform/${formData.slipNo}`);
+  };
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+        justifyContent: 'center',
+        flexDirection: isMobile ? 'column' : 'row',
+        alignItems: 'center',
+        width: '100%',
+        gap: 2,
+      }}
+    >
+      <DmTextfield
+        sx={{
+          width: {
+            xs: '100%',
+            sm: '40%',
+          },
+          '& .MuiOutlinedInput-root': {
+            borderRadius: '10px',
+          },
+        }}
+        label="Enter Slip Number"
+        name="slipNo"
+        required={true}
+        value={formData.slipNo}
+        onChange={handleChange}
+      />
+      <Button
+        onClick={handleSubmit}
+        variant="contained"
+        sx={{
+          width: { xs: '100%', sm: '20%', md: '15%' },
+          backgroundColor: '#5C80BC',
+          color: '#fff',
+          borderRadius: '16px',
+          '&:hover': {
+            backgroundColor: '#5273a9',
+          },
+        }}
+      >
+        Submit
+      </Button>
+    </Box>
+  );
+};
+
+export default SlipData;
